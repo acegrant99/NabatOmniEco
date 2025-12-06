@@ -6,17 +6,24 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract CitizenNFT is ERC721, Ownable {
     uint256 public nextId = 1;
-    mapping(uint256 => uint256) public boostBps; // 20000 = 200%
+    mapping(uint256 => uint256) public boostBps; // 10000 = 100% boost
 
     constructor() ERC721("Nabat Citizen", "CITIZEN") Ownable(msg.sender) {}
 
-    function mint(address to, uint256 _boostBps) external onlyOwner {
+    function mint(address to, uint256 boost) external onlyOwner {
+        require(boost <= 20000, "Max 200% boost");
         uint256 id = nextId++;
-        boostBps[id] = _boostBps;
+        boostBps[id] = boost;
         _safeMint(to, id);
     }
 
-    function _beforeTokenTransfer(address from, address, uint256, uint256) pure internal override {
-        require(from == address(0), "Soulbound");
+    // Soulbound — block all transfers except mint
+    function _beforeTokenTransfer(
+        address from,
+        address,
+        uint256,
+        uint256
+    ) internal pure {
+        require(from == address(0), "Nabat Citizen NFTs are soulbound");
     }
 }

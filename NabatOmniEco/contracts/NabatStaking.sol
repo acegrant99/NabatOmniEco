@@ -1,26 +1,21 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@uniswap/v3-periphery/contracts/interfaces/ISwapRouter.sol";
 
 contract NabatStaking {
-    using SafeERC20 for IERC20;
+    IERC20 public constant NABAT = IERC20(0xa80D3613c63BE91Ab377347f0d28162De3610f83);
+    IERC20 public constant WETH   = IERC20(0x4200000000000000000000000000000000000006);
+    ISwapRouter public constant router = ISwapRouter(0x2626664c2603336E57B271c5C0b26F421741e481);
 
-    IERC20 public immutable NABAT;
-    IERC20 public immutable WETH;
-    ISwapRouter public immutable router = ISwapRouter(0x2626664c2603336E57B271c5C0b26F421741e481); // Base router
     address public bridge;
 
-    constructor(address _nabat, address _weth) {
-        NABAT = IERC20(_nabat);
-        WETH = IERC20(_weth);
-    }
+    event RewardsDistributed(uint256 wethIn, uint256 nabatOut);
 
-    modifier onlyBridge() {
-        require(msg.sender == bridge, "only bridge");
-        _;
-    }
+    constructor() {}
+
+    modifier onlyBridge() { require(msg.sender == bridge, "Only bridge"); _; }
 
     function setBridge(address _bridge) external {
         require(bridge == address(0), "already set");
@@ -28,10 +23,15 @@ contract NabatStaking {
     }
 
     function distributeRewards(uint256 wethAmount) external onlyBridge {
-        WETH.safeTransferFrom(msg.sender, address(this), wethAmount);
+        // Pull WETH from bridge
+        require(WETH.transferFrom(msg.sender, address(this), wethAmount), "transfer failed");
 
-        WETH.approve(address(WETH), address(router), wethAmount);
+        // Approve router once (max approval)
+        if (WETH.allowance(address(this), address(router)) == 0) {
+            require(WETH.approve(address(router), type(uint256).max), "approve failed");
+        }
 
+        // Swap WETH → NABAT
         router.exactInputSingle(
             ISwapRouter.ExactInputSingleParams({
                 tokenIn: address(WETH),
@@ -40,10 +40,11 @@ contract NabatStaking {
                 recipient: address(this),
                 deadline: block.timestamp + 300,
                 amountIn: wethAmount,
-                amountOutMinimum: 0, // you can add proper slippage here later
+                amountOutMinimum: 0,
                 sqrtPriceLimitX96: 0
             })
         );
-        // In full version we would notify veNABAT of new rewards
+
+        emit RewardsDistributed(wethAmount, NABAT.balanceOf(address(this)));
     }
 }

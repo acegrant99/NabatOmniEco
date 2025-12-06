@@ -1,0 +1,46 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"title": "Provides functions for deriving a pool address from the factory, tokens, and the fee",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			".deps/npm/@uniswap/v3-periphery/contracts/libraries/PoolAddress.sol": "PoolAddress"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		".deps/npm/@uniswap/v3-periphery/contracts/libraries/PoolAddress.sol": {
+			"keccak256": "0xf3963b213eaa0db210878949614c6952a5d016f01cfda2213dae457ccf2ae33c",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://3c5f32615bac355f83f2de20b067651354deb5c130e5a3fd8b078b68e5cfec7d",
+				"dweb:/ipfs/QmYTkYesvXSJnQNbaTsinHhDYXo3rXkzim6nHvWKnV9HsL"
+			]
+		}
+	},
+	"version": 1
+}

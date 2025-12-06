@@ -2,38 +2,45 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Votes.sol";
-import "@openzeppelin/contracts/utils/math/Math.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/utils/Counters.sol";
 
-contract veNABAT is ERC721, ERC721Votes {
-    uint256 public totalLocked;
+contract veNABAT is ERC721 {
+    using Counters for Counters.Counter;
+    Counters.Counter private _tokenId;
+
+    // YOUR LIVE NABAT TOKEN — HARD-CODED
+    IERC20 public constant NABAT = IERC20(0xa80D3613c63BE91Ab377347f0d28162De3610f83);
+
     mapping(uint256 => uint256) public lockedAmount;
     mapping(uint256 => uint256) public unlockTime;
+    uint256 public totalLocked;
 
-    IERC20 public immutable NABAT;
-
-    constructor(address _nabat) ERC721("Vote-Escrowed NABAT", "veNABAT") EIP712("veNABAT", "1") {
-        NABAT = IERC20(_nabat);
-    }
+    constructor() ERC721("Vote-Escrowed NABAT", "veNABAT") {}
 
     function createLock(uint256 amount, uint256 weeksLocked) external {
-        require(weeksLocked <= 208, "max 4 years");
         require(amount > 0, "zero amount");
+        require(weeksLocked <= 208, "max 4 years");
 
         NABAT.transferFrom(msg.sender, address(this), amount);
 
-        uint256 tokenId = totalSupply() + 1;
-        uint256 unlock = block.timestamp + weeksLocked * 1 weeks;
+        uint256 tokenId = _tokenId.current();
+        _tokenId.increment();
 
         lockedAmount[tokenId] = amount;
-        unlockTime[tokenId] = unlock;
+        unlockTime[tokenId]   = block.timestamp + weeksLocked * 1 weeks;
         totalLocked += amount;
 
         _safeMint(msg.sender, tokenId);
     }
 
-    function _afterTokenTransfer(address from, address to, uint256 tokenId, uint256) internal override {
-        require(from == address(0) || to == address(0), "soulbound");
-        super._afterTokenTransfer(from, to, tokenId, 1);
+    // Soulbound — only mint allowed
+    function _beforeTokenTransfer(
+        address from,
+        address,
+        uint256,
+        uint256
+    ) internal pure {
+        require(from == address(0), "veNABAT is soulbound");
     }
 }
