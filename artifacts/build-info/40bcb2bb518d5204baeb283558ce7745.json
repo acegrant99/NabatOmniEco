@@ -1,0 +1,1248 @@
+{
+	"id": "40bcb2bb518d5204baeb283558ce7745",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.30",
+	"solcLongVersion": "0.8.30+commit.73712a01",
+	"input": {
+		"language": "Solidity",
+		"sources": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol": {
+				"content": "// SPDX-License-Identifier: MIT\r\n\r\npragma solidity ^0.8.20;\r\nstruct PreCrimePeer {\r\n    uint32 eid;\r\n    bytes32 preCrime;\r\n    bytes32 oApp;\r\n}\r\n\r\n// TODO not done yet\r\ninterface IPreCrime {\r\n    error OnlyOffChain();\r\n\r\n    // for simulate()\r\n    error PacketOversize(uint256 max, uint256 actual);\r\n    error PacketUnsorted();\r\n    error SimulationFailed(bytes reason);\r\n\r\n    // for preCrime()\r\n    error SimulationResultNotFound(uint32 eid);\r\n    error InvalidSimulationResult(uint32 eid, bytes reason);\r\n    error CrimeFound(bytes crime);\r\n\r\n    function getConfig(bytes[] calldata _packets, uint256[] calldata _packetMsgValues) external returns (bytes memory);\r\n\r\n    function simulate(\r\n        bytes[] calldata _packets,\r\n        uint256[] calldata _packetMsgValues\r\n    ) external payable returns (bytes memory);\r\n\r\n    function buildSimulationResult() external view returns (bytes memory);\r\n\r\n    function preCrime(\r\n        bytes[] calldata _packets,\r\n        uint256[] calldata _packetMsgValues,\r\n        bytes[] calldata _simulations\r\n    ) external;\r\n\r\n    function version() external view returns (uint64 major, uint8 minor);\r\n}"
+			}
+		},
+		"settings": {
+			"optimizer": {
+				"enabled": true,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		}
+	},
+	"output": {
+		"contracts": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol": {
+				"IPreCrime": {
+					"abi": [
+						{
+							"inputs": [
+								{
+									"internalType": "bytes",
+									"name": "crime",
+									"type": "bytes"
+								}
+							],
+							"name": "CrimeFound",
+							"type": "error"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint32",
+									"name": "eid",
+									"type": "uint32"
+								},
+								{
+									"internalType": "bytes",
+									"name": "reason",
+									"type": "bytes"
+								}
+							],
+							"name": "InvalidSimulationResult",
+							"type": "error"
+						},
+						{
+							"inputs": [],
+							"name": "OnlyOffChain",
+							"type": "error"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256",
+									"name": "max",
+									"type": "uint256"
+								},
+								{
+									"internalType": "uint256",
+									"name": "actual",
+									"type": "uint256"
+								}
+							],
+							"name": "PacketOversize",
+							"type": "error"
+						},
+						{
+							"inputs": [],
+							"name": "PacketUnsorted",
+							"type": "error"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "bytes",
+									"name": "reason",
+									"type": "bytes"
+								}
+							],
+							"name": "SimulationFailed",
+							"type": "error"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint32",
+									"name": "eid",
+									"type": "uint32"
+								}
+							],
+							"name": "SimulationResultNotFound",
+							"type": "error"
+						},
+						{
+							"inputs": [],
+							"name": "buildSimulationResult",
+							"outputs": [
+								{
+									"internalType": "bytes",
+									"name": "",
+									"type": "bytes"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "bytes[]",
+									"name": "_packets",
+									"type": "bytes[]"
+								},
+								{
+									"internalType": "uint256[]",
+									"name": "_packetMsgValues",
+									"type": "uint256[]"
+								}
+							],
+							"name": "getConfig",
+							"outputs": [
+								{
+									"internalType": "bytes",
+									"name": "",
+									"type": "bytes"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "bytes[]",
+									"name": "_packets",
+									"type": "bytes[]"
+								},
+								{
+									"internalType": "uint256[]",
+									"name": "_packetMsgValues",
+									"type": "uint256[]"
+								},
+								{
+									"internalType": "bytes[]",
+									"name": "_simulations",
+									"type": "bytes[]"
+								}
+							],
+							"name": "preCrime",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "bytes[]",
+									"name": "_packets",
+									"type": "bytes[]"
+								},
+								{
+									"internalType": "uint256[]",
+									"name": "_packetMsgValues",
+									"type": "uint256[]"
+								}
+							],
+							"name": "simulate",
+							"outputs": [
+								{
+									"internalType": "bytes",
+									"name": "",
+									"type": "bytes"
+								}
+							],
+							"stateMutability": "payable",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "version",
+							"outputs": [
+								{
+									"internalType": "uint64",
+									"name": "major",
+									"type": "uint64"
+								},
+								{
+									"internalType": "uint8",
+									"name": "minor",
+									"type": "uint8"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"kind": "dev",
+						"methods": {},
+						"version": 1
+					},
+					"evm": {
+						"assembly": "",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"gasEstimates": null,
+						"legacyAssembly": null,
+						"methodIdentifiers": {
+							"buildSimulationResult()": "8e9e7099",
+							"getConfig(bytes[],uint256[])": "f0cd3836",
+							"preCrime(bytes[],uint256[],bytes[])": "10f9cf3a",
+							"simulate(bytes[],uint256[])": "50dfa937",
+							"version()": "54fd4d50"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"crime\",\"type\":\"bytes\"}],\"name\":\"CrimeFound\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint32\",\"name\":\"eid\",\"type\":\"uint32\"},{\"internalType\":\"bytes\",\"name\":\"reason\",\"type\":\"bytes\"}],\"name\":\"InvalidSimulationResult\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OnlyOffChain\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"max\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"actual\",\"type\":\"uint256\"}],\"name\":\"PacketOversize\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PacketUnsorted\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"reason\",\"type\":\"bytes\"}],\"name\":\"SimulationFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint32\",\"name\":\"eid\",\"type\":\"uint32\"}],\"name\":\"SimulationResultNotFound\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"buildSimulationResult\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes[]\",\"name\":\"_packets\",\"type\":\"bytes[]\"},{\"internalType\":\"uint256[]\",\"name\":\"_packetMsgValues\",\"type\":\"uint256[]\"}],\"name\":\"getConfig\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes[]\",\"name\":\"_packets\",\"type\":\"bytes[]\"},{\"internalType\":\"uint256[]\",\"name\":\"_packetMsgValues\",\"type\":\"uint256[]\"},{\"internalType\":\"bytes[]\",\"name\":\"_simulations\",\"type\":\"bytes[]\"}],\"name\":\"preCrime\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes[]\",\"name\":\"_packets\",\"type\":\"bytes[]\"},{\"internalType\":\"uint256[]\",\"name\":\"_packetMsgValues\",\"type\":\"uint256[]\"}],\"name\":\"simulate\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"version\",\"outputs\":[{\"internalType\":\"uint64\",\"name\":\"major\",\"type\":\"uint64\"},{\"internalType\":\"uint8\",\"name\":\"minor\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol\":\"IPreCrime\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol\":{\"keccak256\":\"0xaf186c875c075f145730a923a2abb558c76f1e2a055f410bde2068a2cc957ff1\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://8da2a45f7d92788ee57cded5ca75f58abdd48279122d12121fe4b1ee6139d21b\",\"dweb:/ipfs/Qme38SgueYK3hc68BaHtj1nScnrVABarZL9ZgvY7y5QaaM\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol": {
+				"ast": {
+					"absolutePath": ".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/precrime/interfaces/IPreCrime.sol",
+					"exportedSymbols": {
+						"IPreCrime": [
+							83
+						],
+						"PreCrimePeer": [
+							8
+						]
+					},
+					"id": 84,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".20"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "35:24:0"
+						},
+						{
+							"canonicalName": "PreCrimePeer",
+							"id": 8,
+							"members": [
+								{
+									"constant": false,
+									"id": 3,
+									"mutability": "mutable",
+									"name": "eid",
+									"nameLocation": "95:3:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 8,
+									"src": "88:10:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_uint32",
+										"typeString": "uint32"
+									},
+									"typeName": {
+										"id": 2,
+										"name": "uint32",
+										"nodeType": "ElementaryTypeName",
+										"src": "88:6:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_uint32",
+											"typeString": "uint32"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"constant": false,
+									"id": 5,
+									"mutability": "mutable",
+									"name": "preCrime",
+									"nameLocation": "113:8:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 8,
+									"src": "105:16:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_bytes32",
+										"typeString": "bytes32"
+									},
+									"typeName": {
+										"id": 4,
+										"name": "bytes32",
+										"nodeType": "ElementaryTypeName",
+										"src": "105:7:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_bytes32",
+											"typeString": "bytes32"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"constant": false,
+									"id": 7,
+									"mutability": "mutable",
+									"name": "oApp",
+									"nameLocation": "136:4:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 8,
+									"src": "128:12:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_bytes32",
+										"typeString": "bytes32"
+									},
+									"typeName": {
+										"id": 6,
+										"name": "bytes32",
+										"nodeType": "ElementaryTypeName",
+										"src": "128:7:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_bytes32",
+											"typeString": "bytes32"
+										}
+									},
+									"visibility": "internal"
+								}
+							],
+							"name": "PreCrimePeer",
+							"nameLocation": "68:12:0",
+							"nodeType": "StructDefinition",
+							"scope": 84,
+							"src": "61:83:0",
+							"visibility": "public"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "IPreCrime",
+							"contractDependencies": [],
+							"contractKind": "interface",
+							"fullyImplemented": false,
+							"id": 83,
+							"linearizedBaseContracts": [
+								83
+							],
+							"name": "IPreCrime",
+							"nameLocation": "180:9:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"errorSelector": "9cbfe066",
+									"id": 10,
+									"name": "OnlyOffChain",
+									"nameLocation": "203:12:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 9,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "215:2:0"
+									},
+									"src": "197:21:0"
+								},
+								{
+									"errorSelector": "9db08605",
+									"id": 16,
+									"name": "PacketOversize",
+									"nameLocation": "255:14:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 15,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 12,
+												"mutability": "mutable",
+												"name": "max",
+												"nameLocation": "278:3:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 16,
+												"src": "270:11:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 11,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "270:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 14,
+												"mutability": "mutable",
+												"name": "actual",
+												"nameLocation": "291:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 16,
+												"src": "283:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 13,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "283:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "269:29:0"
+									},
+									"src": "249:50:0"
+								},
+								{
+									"errorSelector": "50823c85",
+									"id": 18,
+									"name": "PacketUnsorted",
+									"nameLocation": "311:14:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 17,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "325:2:0"
+									},
+									"src": "305:23:0"
+								},
+								{
+									"errorSelector": "614cbd8a",
+									"id": 22,
+									"name": "SimulationFailed",
+									"nameLocation": "340:16:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 21,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 20,
+												"mutability": "mutable",
+												"name": "reason",
+												"nameLocation": "363:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 22,
+												"src": "357:12:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 19,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "357:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "356:14:0"
+									},
+									"src": "334:37:0"
+								},
+								{
+									"errorSelector": "01992f2a",
+									"id": 26,
+									"name": "SimulationResultNotFound",
+									"nameLocation": "408:24:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 25,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 24,
+												"mutability": "mutable",
+												"name": "eid",
+												"nameLocation": "440:3:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 26,
+												"src": "433:10:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint32",
+													"typeString": "uint32"
+												},
+												"typeName": {
+													"id": 23,
+													"name": "uint32",
+													"nodeType": "ElementaryTypeName",
+													"src": "433:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint32",
+														"typeString": "uint32"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "432:12:0"
+									},
+									"src": "402:43:0"
+								},
+								{
+									"errorSelector": "572e17ee",
+									"id": 32,
+									"name": "InvalidSimulationResult",
+									"nameLocation": "457:23:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 31,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 28,
+												"mutability": "mutable",
+												"name": "eid",
+												"nameLocation": "488:3:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 32,
+												"src": "481:10:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint32",
+													"typeString": "uint32"
+												},
+												"typeName": {
+													"id": 27,
+													"name": "uint32",
+													"nodeType": "ElementaryTypeName",
+													"src": "481:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint32",
+														"typeString": "uint32"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 30,
+												"mutability": "mutable",
+												"name": "reason",
+												"nameLocation": "499:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 32,
+												"src": "493:12:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 29,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "493:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "480:26:0"
+									},
+									"src": "451:56:0"
+								},
+								{
+									"errorSelector": "19159757",
+									"id": 36,
+									"name": "CrimeFound",
+									"nameLocation": "519:10:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 35,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 34,
+												"mutability": "mutable",
+												"name": "crime",
+												"nameLocation": "536:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 36,
+												"src": "530:11:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 33,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "530:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "529:13:0"
+									},
+									"src": "513:30:0"
+								},
+								{
+									"functionSelector": "f0cd3836",
+									"id": 47,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getConfig",
+									"nameLocation": "560:9:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 43,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 39,
+												"mutability": "mutable",
+												"name": "_packets",
+												"nameLocation": "587:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 47,
+												"src": "570:25:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_bytes_calldata_ptr_$dyn_calldata_ptr",
+													"typeString": "bytes[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 37,
+														"name": "bytes",
+														"nodeType": "ElementaryTypeName",
+														"src": "570:5:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_bytes_storage_ptr",
+															"typeString": "bytes"
+														}
+													},
+													"id": 38,
+													"nodeType": "ArrayTypeName",
+													"src": "570:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_bytes_storage_$dyn_storage_ptr",
+														"typeString": "bytes[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 42,
+												"mutability": "mutable",
+												"name": "_packetMsgValues",
+												"nameLocation": "616:16:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 47,
+												"src": "597:35:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_uint256_$dyn_calldata_ptr",
+													"typeString": "uint256[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 40,
+														"name": "uint256",
+														"nodeType": "ElementaryTypeName",
+														"src": "597:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint256",
+															"typeString": "uint256"
+														}
+													},
+													"id": 41,
+													"nodeType": "ArrayTypeName",
+													"src": "597:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
+														"typeString": "uint256[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "569:64:0"
+									},
+									"returnParameters": {
+										"id": 46,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 45,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 47,
+												"src": "652:12:0",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 44,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "652:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "651:14:0"
+									},
+									"scope": 83,
+									"src": "551:115:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"functionSelector": "50dfa937",
+									"id": 58,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "simulate",
+									"nameLocation": "683:8:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 54,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 50,
+												"mutability": "mutable",
+												"name": "_packets",
+												"nameLocation": "719:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 58,
+												"src": "702:25:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_bytes_calldata_ptr_$dyn_calldata_ptr",
+													"typeString": "bytes[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 48,
+														"name": "bytes",
+														"nodeType": "ElementaryTypeName",
+														"src": "702:5:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_bytes_storage_ptr",
+															"typeString": "bytes"
+														}
+													},
+													"id": 49,
+													"nodeType": "ArrayTypeName",
+													"src": "702:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_bytes_storage_$dyn_storage_ptr",
+														"typeString": "bytes[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 53,
+												"mutability": "mutable",
+												"name": "_packetMsgValues",
+												"nameLocation": "757:16:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 58,
+												"src": "738:35:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_uint256_$dyn_calldata_ptr",
+													"typeString": "uint256[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 51,
+														"name": "uint256",
+														"nodeType": "ElementaryTypeName",
+														"src": "738:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint256",
+															"typeString": "uint256"
+														}
+													},
+													"id": 52,
+													"nodeType": "ArrayTypeName",
+													"src": "738:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
+														"typeString": "uint256[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "691:89:0"
+									},
+									"returnParameters": {
+										"id": 57,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 56,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 58,
+												"src": "807:12:0",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 55,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "807:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "806:14:0"
+									},
+									"scope": 83,
+									"src": "674:147:0",
+									"stateMutability": "payable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"functionSelector": "8e9e7099",
+									"id": 63,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "buildSimulationResult",
+									"nameLocation": "838:21:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 59,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "859:2:0"
+									},
+									"returnParameters": {
+										"id": 62,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 61,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 63,
+												"src": "885:12:0",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 60,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "885:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "884:14:0"
+									},
+									"scope": 83,
+									"src": "829:70:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"functionSelector": "10f9cf3a",
+									"id": 75,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "preCrime",
+									"nameLocation": "916:8:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 73,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 66,
+												"mutability": "mutable",
+												"name": "_packets",
+												"nameLocation": "952:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 75,
+												"src": "935:25:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_bytes_calldata_ptr_$dyn_calldata_ptr",
+													"typeString": "bytes[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 64,
+														"name": "bytes",
+														"nodeType": "ElementaryTypeName",
+														"src": "935:5:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_bytes_storage_ptr",
+															"typeString": "bytes"
+														}
+													},
+													"id": 65,
+													"nodeType": "ArrayTypeName",
+													"src": "935:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_bytes_storage_$dyn_storage_ptr",
+														"typeString": "bytes[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 69,
+												"mutability": "mutable",
+												"name": "_packetMsgValues",
+												"nameLocation": "990:16:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 75,
+												"src": "971:35:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_uint256_$dyn_calldata_ptr",
+													"typeString": "uint256[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 67,
+														"name": "uint256",
+														"nodeType": "ElementaryTypeName",
+														"src": "971:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint256",
+															"typeString": "uint256"
+														}
+													},
+													"id": 68,
+													"nodeType": "ArrayTypeName",
+													"src": "971:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
+														"typeString": "uint256[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 72,
+												"mutability": "mutable",
+												"name": "_simulations",
+												"nameLocation": "1034:12:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 75,
+												"src": "1017:29:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_bytes_calldata_ptr_$dyn_calldata_ptr",
+													"typeString": "bytes[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 70,
+														"name": "bytes",
+														"nodeType": "ElementaryTypeName",
+														"src": "1017:5:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_bytes_storage_ptr",
+															"typeString": "bytes"
+														}
+													},
+													"id": 71,
+													"nodeType": "ArrayTypeName",
+													"src": "1017:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_bytes_storage_$dyn_storage_ptr",
+														"typeString": "bytes[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "924:129:0"
+									},
+									"returnParameters": {
+										"id": 74,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "1062:0:0"
+									},
+									"scope": 83,
+									"src": "907:156:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"functionSelector": "54fd4d50",
+									"id": 82,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "version",
+									"nameLocation": "1080:7:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 76,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "1087:2:0"
+									},
+									"returnParameters": {
+										"id": 81,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 78,
+												"mutability": "mutable",
+												"name": "major",
+												"nameLocation": "1120:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 82,
+												"src": "1113:12:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint64",
+													"typeString": "uint64"
+												},
+												"typeName": {
+													"id": 77,
+													"name": "uint64",
+													"nodeType": "ElementaryTypeName",
+													"src": "1113:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint64",
+														"typeString": "uint64"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 80,
+												"mutability": "mutable",
+												"name": "minor",
+												"nameLocation": "1133:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 82,
+												"src": "1127:11:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint8",
+													"typeString": "uint8"
+												},
+												"typeName": {
+													"id": 79,
+													"name": "uint8",
+													"nodeType": "ElementaryTypeName",
+													"src": "1127:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint8",
+														"typeString": "uint8"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1112:27:0"
+									},
+									"scope": 83,
+									"src": "1071:69:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								}
+							],
+							"scope": 84,
+							"src": "170:973:0",
+							"usedErrors": [
+								10,
+								16,
+								18,
+								22,
+								26,
+								32,
+								36
+							],
+							"usedEvents": []
+						}
+					],
+					"src": "35:1108:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}

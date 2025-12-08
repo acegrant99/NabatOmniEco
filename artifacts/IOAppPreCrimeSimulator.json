@@ -1,0 +1,213 @@
+{
+	"deploy": {
+		"VM:-": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"main:1": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"sepolia:11155111": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"Custom": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		}
+	},
+	"data": {
+		"bytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"deployedBytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"immutableReferences": {},
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"gasEstimates": null,
+		"methodIdentifiers": {
+			"isPeer(uint32,bytes32)": "5a0dfe4d",
+			"lzReceiveAndRevert(((uint32,bytes32,uint64),uint32,address,bytes32,uint256,address,bytes,bytes)[])": "bd815db0",
+			"oApp()": "52ae2879",
+			"preCrime()": "b731ea0a",
+			"setPreCrime(address)": "d4243885"
+		}
+	},
+	"abi": [
+		{
+			"inputs": [],
+			"name": "OnlySelf",
+			"type": "error"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "bytes",
+					"name": "result",
+					"type": "bytes"
+				}
+			],
+			"name": "SimulationResult",
+			"type": "error"
+		},
+		{
+			"anonymous": false,
+			"inputs": [
+				{
+					"indexed": false,
+					"internalType": "address",
+					"name": "preCrimeAddress",
+					"type": "address"
+				}
+			],
+			"name": "PreCrimeSet",
+			"type": "event"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "uint32",
+					"name": "_eid",
+					"type": "uint32"
+				},
+				{
+					"internalType": "bytes32",
+					"name": "_peer",
+					"type": "bytes32"
+				}
+			],
+			"name": "isPeer",
+			"outputs": [
+				{
+					"internalType": "bool",
+					"name": "",
+					"type": "bool"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"components": [
+						{
+							"components": [
+								{
+									"internalType": "uint32",
+									"name": "srcEid",
+									"type": "uint32"
+								},
+								{
+									"internalType": "bytes32",
+									"name": "sender",
+									"type": "bytes32"
+								},
+								{
+									"internalType": "uint64",
+									"name": "nonce",
+									"type": "uint64"
+								}
+							],
+							"internalType": "struct Origin",
+							"name": "origin",
+							"type": "tuple"
+						},
+						{
+							"internalType": "uint32",
+							"name": "dstEid",
+							"type": "uint32"
+						},
+						{
+							"internalType": "address",
+							"name": "receiver",
+							"type": "address"
+						},
+						{
+							"internalType": "bytes32",
+							"name": "guid",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "uint256",
+							"name": "value",
+							"type": "uint256"
+						},
+						{
+							"internalType": "address",
+							"name": "executor",
+							"type": "address"
+						},
+						{
+							"internalType": "bytes",
+							"name": "message",
+							"type": "bytes"
+						},
+						{
+							"internalType": "bytes",
+							"name": "extraData",
+							"type": "bytes"
+						}
+					],
+					"internalType": "struct InboundPacket[]",
+					"name": "_packets",
+					"type": "tuple[]"
+				}
+			],
+			"name": "lzReceiveAndRevert",
+			"outputs": [],
+			"stateMutability": "payable",
+			"type": "function"
+		},
+		{
+			"inputs": [],
+			"name": "oApp",
+			"outputs": [
+				{
+					"internalType": "address",
+					"name": "",
+					"type": "address"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [],
+			"name": "preCrime",
+			"outputs": [
+				{
+					"internalType": "address",
+					"name": "",
+					"type": "address"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "_preCrime",
+					"type": "address"
+				}
+			],
+			"name": "setPreCrime",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		}
+	]
+}

@@ -1,0 +1,171 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "options",
+						"type": "bytes"
+					}
+				],
+				"name": "InvalidOptions",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint32",
+								"name": "eid",
+								"type": "uint32"
+							},
+							{
+								"internalType": "uint16",
+								"name": "msgType",
+								"type": "uint16"
+							},
+							{
+								"internalType": "bytes",
+								"name": "options",
+								"type": "bytes"
+							}
+						],
+						"indexed": false,
+						"internalType": "struct EnforcedOptionParam[]",
+						"name": "_enforcedOptions",
+						"type": "tuple[]"
+					}
+				],
+				"name": "EnforcedOptionSet",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32",
+						"name": "_eid",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint16",
+						"name": "_msgType",
+						"type": "uint16"
+					},
+					{
+						"internalType": "bytes",
+						"name": "_extraOptions",
+						"type": "bytes"
+					}
+				],
+				"name": "combineOptions",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "options",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint32",
+								"name": "eid",
+								"type": "uint32"
+							},
+							{
+								"internalType": "uint16",
+								"name": "msgType",
+								"type": "uint16"
+							},
+							{
+								"internalType": "bytes",
+								"name": "options",
+								"type": "bytes"
+							}
+						],
+						"internalType": "struct EnforcedOptionParam[]",
+						"name": "_enforcedOptions",
+						"type": "tuple[]"
+					}
+				],
+				"name": "setEnforcedOptions",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Interface for the OApp with Type 3 Options, allowing the setting and combining of enforced options.",
+			"kind": "dev",
+			"methods": {
+				"combineOptions(uint32,uint16,bytes)": {
+					"params": {
+						"_eid": "The endpoint ID.",
+						"_extraOptions": "Additional options passed by the caller.",
+						"_msgType": "The OApp message type."
+					},
+					"returns": {
+						"options": "The combination of caller specified options AND enforced options."
+					}
+				},
+				"setEnforcedOptions((uint32,uint16,bytes)[])": {
+					"params": {
+						"_enforcedOptions": "An array of EnforcedOptionParam structures specifying enforced options."
+					}
+				}
+			},
+			"title": "IOAppOptionsType3",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"combineOptions(uint32,uint16,bytes)": {
+					"notice": "Combines options for a given endpoint and message type."
+				},
+				"setEnforcedOptions((uint32,uint16,bytes)[])": {
+					"notice": "Sets enforced options for specific endpoint and message type combinations."
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol": "IOAppOptionsType3"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol": {
+			"keccak256": "0xbf176de040d82092ddf3b78b61cb156b68ed69f03d4afadd3b511e5e9d88096d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f5cf614a9d7768a6d82b15beb5380a25b800206700d887a7f0b6ac77dd704d1b",
+				"dweb:/ipfs/QmbV9GrEmmG6MVvEj8wmfoUXjRywCKqaqmKjnNQkF632mv"
+			]
+		}
+	},
+	"version": 1
+}

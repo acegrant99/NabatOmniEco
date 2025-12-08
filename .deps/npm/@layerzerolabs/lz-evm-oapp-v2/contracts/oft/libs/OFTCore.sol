@@ -9,8 +9,8 @@ import { IOAppMsgInspector } from "../oapp/interfaces/IOAppMsgInspector.sol";
 import { OAppPreCrimeSimulator } from "../precrime/OAppPreCrimeSimulator.sol";
 
 import { IOFT, SendParam, OFTLimit, OFTReceipt, OFTFeeDetail, MessagingReceipt, MessagingFee } from "./interfaces/IOFT.sol";
-import { OFTMsgCodec } from "./libs/OFTMsgCodec.sol";
-import { OFTComposeMsgCodec } from "./libs/OFTComposeMsgCodec.sol";
+import { OFTMsgCodec } from "./OFTMsgCodec.sol";
+import { OFTComposeMsgCodec } from "./OFTComposeMsgCodec.sol";
 
 /**
  * @title OFTCore

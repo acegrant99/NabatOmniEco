@@ -1,0 +1,103 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "message",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "options",
+						"type": "bytes"
+					}
+				],
+				"name": "InspectionFailed",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "_message",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "_options",
+						"type": "bytes"
+					}
+				],
+				"name": "inspect",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "valid",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Interface for the OApp Message Inspector, allowing examination of message and options contents.",
+			"kind": "dev",
+			"methods": {
+				"inspect(bytes,bytes)": {
+					"details": "Optionally done as a revert, OR use the boolean provided to handle the failure.",
+					"params": {
+						"_message": "The message payload to be inspected.",
+						"_options": "Additional options or parameters for inspection."
+					},
+					"returns": {
+						"valid": "A boolean indicating whether the inspection passed (true) or failed (false)."
+					}
+				}
+			},
+			"title": "IOAppMsgInspector",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"inspect(bytes,bytes)": {
+					"notice": "Allows the inspector to examine LayerZero message contents and optionally throw a revert if invalid."
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oapp/interfaces/IOAppMsgInspector.sol": "IOAppMsgInspector"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oapp/interfaces/IOAppMsgInspector.sol": {
+			"keccak256": "0xcc56ff4c771a453c02d175ce379079f3dad37540faeaac086fb15785d7bf02e7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://75a14268058d87b0901d162c33aee9f8bfa4e0afbc070717223e8bce15cce156",
+				"dweb:/ipfs/QmRckcvfzAaRRzPMRAkcZoCE52ap2DjXiUeqwWrG4pxqGD"
+			]
+		}
+	},
+	"version": 1
+}

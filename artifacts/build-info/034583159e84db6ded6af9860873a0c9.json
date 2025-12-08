@@ -1,0 +1,708 @@
+{
+	"id": "034583159e84db6ded6af9860873a0c9",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.30",
+	"solcLongVersion": "0.8.30+commit.73712a01",
+	"input": {
+		"language": "Solidity",
+		"sources": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol": {
+				"content": "// SPDX-License-Identifier: MIT\r\n\r\npragma solidity ^0.8.20;\r\n\r\n/**\r\n * @dev Struct representing enforced option parameters.\r\n */\r\nstruct EnforcedOptionParam {\r\n    uint32 eid; // Endpoint ID\r\n    uint16 msgType; // Message Type\r\n    bytes options; // Additional options\r\n}\r\n\r\n/**\r\n * @title IOAppOptionsType3\r\n * @dev Interface for the OApp with Type 3 Options, allowing the setting and combining of enforced options.\r\n */\r\ninterface IOAppOptionsType3 {\r\n    // Custom error message for invalid options\r\n    error InvalidOptions(bytes options);\r\n\r\n    // Event emitted when enforced options are set\r\n    event EnforcedOptionSet(EnforcedOptionParam[] _enforcedOptions);\r\n\r\n    /**\r\n     * @notice Sets enforced options for specific endpoint and message type combinations.\r\n     * @param _enforcedOptions An array of EnforcedOptionParam structures specifying enforced options.\r\n     */\r\n    function setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions) external;\r\n\r\n    /**\r\n     * @notice Combines options for a given endpoint and message type.\r\n     * @param _eid The endpoint ID.\r\n     * @param _msgType The OApp message type.\r\n     * @param _extraOptions Additional options passed by the caller.\r\n     * @return options The combination of caller specified options AND enforced options.\r\n     */\r\n    function combineOptions(\r\n        uint32 _eid,\r\n        uint16 _msgType,\r\n        bytes calldata _extraOptions\r\n    ) external view returns (bytes memory options);\r\n}"
+			}
+		},
+		"settings": {
+			"optimizer": {
+				"enabled": true,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		}
+	},
+	"output": {
+		"contracts": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol": {
+				"IOAppOptionsType3": {
+					"abi": [
+						{
+							"inputs": [
+								{
+									"internalType": "bytes",
+									"name": "options",
+									"type": "bytes"
+								}
+							],
+							"name": "InvalidOptions",
+							"type": "error"
+						},
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"components": [
+										{
+											"internalType": "uint32",
+											"name": "eid",
+											"type": "uint32"
+										},
+										{
+											"internalType": "uint16",
+											"name": "msgType",
+											"type": "uint16"
+										},
+										{
+											"internalType": "bytes",
+											"name": "options",
+											"type": "bytes"
+										}
+									],
+									"indexed": false,
+									"internalType": "struct EnforcedOptionParam[]",
+									"name": "_enforcedOptions",
+									"type": "tuple[]"
+								}
+							],
+							"name": "EnforcedOptionSet",
+							"type": "event"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint32",
+									"name": "_eid",
+									"type": "uint32"
+								},
+								{
+									"internalType": "uint16",
+									"name": "_msgType",
+									"type": "uint16"
+								},
+								{
+									"internalType": "bytes",
+									"name": "_extraOptions",
+									"type": "bytes"
+								}
+							],
+							"name": "combineOptions",
+							"outputs": [
+								{
+									"internalType": "bytes",
+									"name": "options",
+									"type": "bytes"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"components": [
+										{
+											"internalType": "uint32",
+											"name": "eid",
+											"type": "uint32"
+										},
+										{
+											"internalType": "uint16",
+											"name": "msgType",
+											"type": "uint16"
+										},
+										{
+											"internalType": "bytes",
+											"name": "options",
+											"type": "bytes"
+										}
+									],
+									"internalType": "struct EnforcedOptionParam[]",
+									"name": "_enforcedOptions",
+									"type": "tuple[]"
+								}
+							],
+							"name": "setEnforcedOptions",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"details": "Interface for the OApp with Type 3 Options, allowing the setting and combining of enforced options.",
+						"kind": "dev",
+						"methods": {
+							"combineOptions(uint32,uint16,bytes)": {
+								"params": {
+									"_eid": "The endpoint ID.",
+									"_extraOptions": "Additional options passed by the caller.",
+									"_msgType": "The OApp message type."
+								},
+								"returns": {
+									"options": "The combination of caller specified options AND enforced options."
+								}
+							},
+							"setEnforcedOptions((uint32,uint16,bytes)[])": {
+								"params": {
+									"_enforcedOptions": "An array of EnforcedOptionParam structures specifying enforced options."
+								}
+							}
+						},
+						"title": "IOAppOptionsType3",
+						"version": 1
+					},
+					"evm": {
+						"assembly": "",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"gasEstimates": null,
+						"legacyAssembly": null,
+						"methodIdentifiers": {
+							"combineOptions(uint32,uint16,bytes)": "bc70b354",
+							"setEnforcedOptions((uint32,uint16,bytes)[])": "b98bd070"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"options\",\"type\":\"bytes\"}],\"name\":\"InvalidOptions\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint32\",\"name\":\"eid\",\"type\":\"uint32\"},{\"internalType\":\"uint16\",\"name\":\"msgType\",\"type\":\"uint16\"},{\"internalType\":\"bytes\",\"name\":\"options\",\"type\":\"bytes\"}],\"indexed\":false,\"internalType\":\"struct EnforcedOptionParam[]\",\"name\":\"_enforcedOptions\",\"type\":\"tuple[]\"}],\"name\":\"EnforcedOptionSet\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"uint32\",\"name\":\"_eid\",\"type\":\"uint32\"},{\"internalType\":\"uint16\",\"name\":\"_msgType\",\"type\":\"uint16\"},{\"internalType\":\"bytes\",\"name\":\"_extraOptions\",\"type\":\"bytes\"}],\"name\":\"combineOptions\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"options\",\"type\":\"bytes\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint32\",\"name\":\"eid\",\"type\":\"uint32\"},{\"internalType\":\"uint16\",\"name\":\"msgType\",\"type\":\"uint16\"},{\"internalType\":\"bytes\",\"name\":\"options\",\"type\":\"bytes\"}],\"internalType\":\"struct EnforcedOptionParam[]\",\"name\":\"_enforcedOptions\",\"type\":\"tuple[]\"}],\"name\":\"setEnforcedOptions\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Interface for the OApp with Type 3 Options, allowing the setting and combining of enforced options.\",\"kind\":\"dev\",\"methods\":{\"combineOptions(uint32,uint16,bytes)\":{\"params\":{\"_eid\":\"The endpoint ID.\",\"_extraOptions\":\"Additional options passed by the caller.\",\"_msgType\":\"The OApp message type.\"},\"returns\":{\"options\":\"The combination of caller specified options AND enforced options.\"}},\"setEnforcedOptions((uint32,uint16,bytes)[])\":{\"params\":{\"_enforcedOptions\":\"An array of EnforcedOptionParam structures specifying enforced options.\"}}},\"title\":\"IOAppOptionsType3\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"combineOptions(uint32,uint16,bytes)\":{\"notice\":\"Combines options for a given endpoint and message type.\"},\"setEnforcedOptions((uint32,uint16,bytes)[])\":{\"notice\":\"Sets enforced options for specific endpoint and message type combinations.\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol\":\"IOAppOptionsType3\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol\":{\"keccak256\":\"0xbf176de040d82092ddf3b78b61cb156b68ed69f03d4afadd3b511e5e9d88096d\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://f5cf614a9d7768a6d82b15beb5380a25b800206700d887a7f0b6ac77dd704d1b\",\"dweb:/ipfs/QmbV9GrEmmG6MVvEj8wmfoUXjRywCKqaqmKjnNQkF632mv\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {
+							"combineOptions(uint32,uint16,bytes)": {
+								"notice": "Combines options for a given endpoint and message type."
+							},
+							"setEnforcedOptions((uint32,uint16,bytes)[])": {
+								"notice": "Sets enforced options for specific endpoint and message type combinations."
+							}
+						},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol": {
+				"ast": {
+					"absolutePath": ".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/oapp/interfaces/IOAppOptionsType3.sol",
+					"exportedSymbols": {
+						"EnforcedOptionParam": [
+							9
+						],
+						"IOAppOptionsType3": [
+							41
+						]
+					},
+					"id": 42,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".20"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "35:24:0"
+						},
+						{
+							"canonicalName": "EnforcedOptionParam",
+							"documentation": {
+								"id": 2,
+								"nodeType": "StructuredDocumentation",
+								"src": "63:65:0",
+								"text": " @dev Struct representing enforced option parameters."
+							},
+							"id": 9,
+							"members": [
+								{
+									"constant": false,
+									"id": 4,
+									"mutability": "mutable",
+									"name": "eid",
+									"nameLocation": "171:3:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 9,
+									"src": "164:10:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_uint32",
+										"typeString": "uint32"
+									},
+									"typeName": {
+										"id": 3,
+										"name": "uint32",
+										"nodeType": "ElementaryTypeName",
+										"src": "164:6:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_uint32",
+											"typeString": "uint32"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"constant": false,
+									"id": 6,
+									"mutability": "mutable",
+									"name": "msgType",
+									"nameLocation": "203:7:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 9,
+									"src": "196:14:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_uint16",
+										"typeString": "uint16"
+									},
+									"typeName": {
+										"id": 5,
+										"name": "uint16",
+										"nodeType": "ElementaryTypeName",
+										"src": "196:6:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_uint16",
+											"typeString": "uint16"
+										}
+									},
+									"visibility": "internal"
+								},
+								{
+									"constant": false,
+									"id": 8,
+									"mutability": "mutable",
+									"name": "options",
+									"nameLocation": "239:7:0",
+									"nodeType": "VariableDeclaration",
+									"scope": 9,
+									"src": "233:13:0",
+									"stateVariable": false,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_bytes_storage_ptr",
+										"typeString": "bytes"
+									},
+									"typeName": {
+										"id": 7,
+										"name": "bytes",
+										"nodeType": "ElementaryTypeName",
+										"src": "233:5:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_bytes_storage_ptr",
+											"typeString": "bytes"
+										}
+									},
+									"visibility": "internal"
+								}
+							],
+							"name": "EnforcedOptionParam",
+							"nameLocation": "137:19:0",
+							"nodeType": "StructDefinition",
+							"scope": 42,
+							"src": "130:142:0",
+							"visibility": "public"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "IOAppOptionsType3",
+							"contractDependencies": [],
+							"contractKind": "interface",
+							"documentation": {
+								"id": 10,
+								"nodeType": "StructuredDocumentation",
+								"src": "276:146:0",
+								"text": " @title IOAppOptionsType3\n @dev Interface for the OApp with Type 3 Options, allowing the setting and combining of enforced options."
+							},
+							"fullyImplemented": false,
+							"id": 41,
+							"linearizedBaseContracts": [
+								41
+							],
+							"name": "IOAppOptionsType3",
+							"nameLocation": "434:17:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"errorSelector": "9a6d49cd",
+									"id": 14,
+									"name": "InvalidOptions",
+									"nameLocation": "514:14:0",
+									"nodeType": "ErrorDefinition",
+									"parameters": {
+										"id": 13,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 12,
+												"mutability": "mutable",
+												"name": "options",
+												"nameLocation": "535:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 14,
+												"src": "529:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 11,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "529:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "528:15:0"
+									},
+									"src": "508:36:0"
+								},
+								{
+									"anonymous": false,
+									"eventSelector": "be4864a8e820971c0247f5992e2da559595f7bf076a21cb5928d443d2a13b674",
+									"id": 20,
+									"name": "EnforcedOptionSet",
+									"nameLocation": "610:17:0",
+									"nodeType": "EventDefinition",
+									"parameters": {
+										"id": 19,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 18,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "_enforcedOptions",
+												"nameLocation": "650:16:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 20,
+												"src": "628:38:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_struct$_EnforcedOptionParam_$9_memory_ptr_$dyn_memory_ptr",
+													"typeString": "struct EnforcedOptionParam[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 16,
+														"nodeType": "UserDefinedTypeName",
+														"pathNode": {
+															"id": 15,
+															"name": "EnforcedOptionParam",
+															"nameLocations": [
+																"628:19:0"
+															],
+															"nodeType": "IdentifierPath",
+															"referencedDeclaration": 9,
+															"src": "628:19:0"
+														},
+														"referencedDeclaration": 9,
+														"src": "628:19:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_struct$_EnforcedOptionParam_$9_storage_ptr",
+															"typeString": "struct EnforcedOptionParam"
+														}
+													},
+													"id": 17,
+													"nodeType": "ArrayTypeName",
+													"src": "628:21:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_struct$_EnforcedOptionParam_$9_storage_$dyn_storage_ptr",
+														"typeString": "struct EnforcedOptionParam[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "627:40:0"
+									},
+									"src": "604:64:0"
+								},
+								{
+									"documentation": {
+										"id": 21,
+										"nodeType": "StructuredDocumentation",
+										"src": "676:207:0",
+										"text": " @notice Sets enforced options for specific endpoint and message type combinations.\n @param _enforcedOptions An array of EnforcedOptionParam structures specifying enforced options."
+									},
+									"functionSelector": "b98bd070",
+									"id": 28,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "setEnforcedOptions",
+									"nameLocation": "898:18:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 26,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 25,
+												"mutability": "mutable",
+												"name": "_enforcedOptions",
+												"nameLocation": "948:16:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 28,
+												"src": "917:47:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_struct$_EnforcedOptionParam_$9_calldata_ptr_$dyn_calldata_ptr",
+													"typeString": "struct EnforcedOptionParam[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 23,
+														"nodeType": "UserDefinedTypeName",
+														"pathNode": {
+															"id": 22,
+															"name": "EnforcedOptionParam",
+															"nameLocations": [
+																"917:19:0"
+															],
+															"nodeType": "IdentifierPath",
+															"referencedDeclaration": 9,
+															"src": "917:19:0"
+														},
+														"referencedDeclaration": 9,
+														"src": "917:19:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_struct$_EnforcedOptionParam_$9_storage_ptr",
+															"typeString": "struct EnforcedOptionParam"
+														}
+													},
+													"id": 24,
+													"nodeType": "ArrayTypeName",
+													"src": "917:21:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_struct$_EnforcedOptionParam_$9_storage_$dyn_storage_ptr",
+														"typeString": "struct EnforcedOptionParam[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "916:49:0"
+									},
+									"returnParameters": {
+										"id": 27,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "974:0:0"
+									},
+									"scope": 41,
+									"src": "889:86:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 29,
+										"nodeType": "StructuredDocumentation",
+										"src": "983:328:0",
+										"text": " @notice Combines options for a given endpoint and message type.\n @param _eid The endpoint ID.\n @param _msgType The OApp message type.\n @param _extraOptions Additional options passed by the caller.\n @return options The combination of caller specified options AND enforced options."
+									},
+									"functionSelector": "bc70b354",
+									"id": 40,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "combineOptions",
+									"nameLocation": "1326:14:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 36,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 31,
+												"mutability": "mutable",
+												"name": "_eid",
+												"nameLocation": "1358:4:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 40,
+												"src": "1351:11:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint32",
+													"typeString": "uint32"
+												},
+												"typeName": {
+													"id": 30,
+													"name": "uint32",
+													"nodeType": "ElementaryTypeName",
+													"src": "1351:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint32",
+														"typeString": "uint32"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 33,
+												"mutability": "mutable",
+												"name": "_msgType",
+												"nameLocation": "1380:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 40,
+												"src": "1373:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint16",
+													"typeString": "uint16"
+												},
+												"typeName": {
+													"id": 32,
+													"name": "uint16",
+													"nodeType": "ElementaryTypeName",
+													"src": "1373:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint16",
+														"typeString": "uint16"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 35,
+												"mutability": "mutable",
+												"name": "_extraOptions",
+												"nameLocation": "1414:13:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 40,
+												"src": "1399:28:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_calldata_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 34,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "1399:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1340:94:0"
+									},
+									"returnParameters": {
+										"id": 39,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 38,
+												"mutability": "mutable",
+												"name": "options",
+												"nameLocation": "1471:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 40,
+												"src": "1458:20:0",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bytes_memory_ptr",
+													"typeString": "bytes"
+												},
+												"typeName": {
+													"id": 37,
+													"name": "bytes",
+													"nodeType": "ElementaryTypeName",
+													"src": "1458:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bytes_storage_ptr",
+														"typeString": "bytes"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1457:22:0"
+									},
+									"scope": 41,
+									"src": "1317:163:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								}
+							],
+							"scope": 42,
+							"src": "424:1059:0",
+							"usedErrors": [
+								14
+							],
+							"usedEvents": [
+								20
+							]
+						}
+					],
+					"src": "35:1448:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}

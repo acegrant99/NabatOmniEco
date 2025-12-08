@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/libs/OFTComposeMsgCodec.sol": "OFTComposeMsgCodec"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		".deps/npm/@layerzerolabs/lz-evm-oapp-v2/contracts/oft/libs/OFTComposeMsgCodec.sol": {
+			"keccak256": "0x8d02ae71115c1904614816a5854c3ad45a50afdfcd306a2e706304a5b6694c75",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://62f1e394751a732fc1f6545c0d602309aa33699ff345d3c540a168b4aacdf614",
+				"dweb:/ipfs/QmfVFf9XVVNi5WSAPbyA81wsZgMK3xoJDRKbGKMtLhE1G4"
+			]
+		}
+	},
+	"version": 1
+}
